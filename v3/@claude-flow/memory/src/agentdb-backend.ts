@@ -49,7 +49,15 @@ function ensureAgentDBImport(): Promise<void> {
         HNSWIndex = agentdbModule.HNSWIndex;
         isHnswlibAvailable = agentdbModule.isHnswlibAvailable;
       } catch (error) {
-        // AgentDB not available - will use fallback
+        // agentdb missing -> AgentDBBackend will run the linear-scan fallback
+        // (hnsw-lite), NOT real HNSW. Operators must see this at startup so
+        // the published "150x-12500x faster" claim is not silently false.
+        const err = error instanceof Error ? error.message : String(error);
+        console.warn(
+          '[AgentDBBackend] agentdb package failed to load: ' + err +
+          ' — falling back to linear-scan vector search (NOT HNSW). ' +
+          'Install `agentdb` to enable real HNSW.'
+        );
       }
     })();
   }

@@ -43,6 +43,13 @@ docs/
 !README.md
 !LICENSE
 
+# Belt-and-suspenders: never publish these even if a future `files` glob adds them
+CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.md
+**/CLAUDE.local.md
+implementation-notes.html
+
 # Git
 .git/
 .gitignore
